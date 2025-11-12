@@ -1,9 +1,10 @@
 # Secure MCP-gRPC
 
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
-![Python Version](https://img.shields.io/badge/python-3.8%2B-green.svg)
+![Python Version](https://img.shields.io/badge/python-3.9%2B-green.svg)
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)
 ![Security Rating](https://img.shields.io/badge/security-A%2B-brightgreen.svg)
+![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 
 **A secure gRPC transport layer for Model Context Protocol (MCP) with advanced security features, comprehensive telemetry, and real-time visualization.**
 
@@ -106,9 +107,10 @@ The Secure MCP-gRPC system consists of several core components:
 ## 📋 Prerequisites
 
 - Docker and Docker Compose
-- Python 3.8+ (for development)
+- Python 3.9+ (for development)
 - OpenSSL (for certificate generation)
 - Git
+- Pre-commit (optional, for development)
 
 ## 🚀 Quick Start
 
@@ -250,10 +252,22 @@ Pre-configured Grafana dashboards:
 
 ### Code Style
 
-- Use Black for formatting
-- Use isort for import sorting
+- Use Ruff for linting and formatting (replaces Black, isort, and flake8)
 - Use mypy for type checking
 - Follow PEP 8 guidelines
+- Install pre-commit hooks: `pre-commit install`
+
+Run linting and formatting:
+```bash
+# Format code
+ruff format .
+
+# Lint and auto-fix
+ruff check --fix .
+
+# Type check
+mypy secure_mcp_grpc
+```
 
 ## 🤝 Contributing
 
